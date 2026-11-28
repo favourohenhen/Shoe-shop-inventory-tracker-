@@ -1,6 +1,4 @@
 const inventoryList = document.getElementById("inventory-list")
-console.log(inventoryList)
-
 const inventory = [
   {
     name: "Classic Low-Top",
@@ -18,7 +16,7 @@ const inventory = [
     size: 41,
     colour: "Grey",
     price: 70000,
-    quantity: 5
+    quantity: 0
   },
   {
     name: "Retro Runner",
@@ -27,7 +25,7 @@ const inventory = [
     size: 42,
     colour: "Grey",
     price: 70000,
-    quantity: 5
+    quantity: 3
   },
   {
     name: "Retro Runner",
@@ -36,7 +34,7 @@ const inventory = [
     size: 42,
     colour: "Grey",
     price: 70000,
-    quantity: 5
+    quantity: 1
   },
   {
     name: "Retro Runner",
@@ -45,7 +43,7 @@ const inventory = [
     size: 42,
     colour: "Grey",
     price: 70000,
-    quantity: 5
+    quantity: 0
   },
   {
     name: "Retro Runner",
@@ -531,7 +529,16 @@ const inventory = [
     size: 42,
     colour: "Grey",
     price: 70000,
-    quantity: 5
+    quantity: 0
+  },
+  {
+    name: "Retro Runner",
+    sku: "RTR-GRY-42",
+    category: "Sneakers",
+    size: 42,
+    colour: "Grey",
+    price: 70000,
+    quantity: 0
   },
   {
     name: "Retro Runner",
@@ -544,35 +551,71 @@ const inventory = [
   }
 ]
 
-
-let rows = "";
-
-for (let i = 0; i < inventory.length; i++) {
-  
-  let statusQuantity = inventory[i].quantity
-  let status = ""
-  let statusClass = "";
-  if (statusQuantity === 0) {
-    let outStock = "Out of stock"
-    status = outStock
-    statusClass = "status-out-of-stock"
-    console.log(statusClass)
-
-  } else if (statusQuantity > 3) {
-    let inStock = "In stock"
-    status = inStock
-    statusClass = "status-in-stock"
-  } else {
-    let lowStock = "Low stock"
-    status = lowStock
-    statusClass= "status-low-stock"
-   ;
-  }
-  console.log(status)
+const inStock = document.getElementById("in-stock-count")
+const outStock = document.getElementById("out-stock-count")
+const lowStock = document.getElementById("low-stock-count")
+const productCount = document.getElementById("product-count")
+const inStockBar = document.querySelector(".in-stock")
+const outStockBar = document.querySelector(".out-of-stock")
+const lowStockBar = document.querySelector(".low-stock")
+const nextPage = document.getElementById("next-page")
+const previousPage = document.getElementById("previous-page")
+const pageCountIndicator = document.getElementById("page-count")
+const pageIndicator = document.getElementById("page-indicator")
+const createProduct = document.getElementById("create-product")
 
 
-  rows = rows + `
+let productPerPage = 20
+let currentPage = 1
+function displayInventory() {
+
+  let inStockCount = 0;
+  let lowStockCount = 0;
+  let outStockCount = 0;
+  let rows = "";
+
+  let startIndex = (currentPage - 1) * productPerPage
+  let endIndex = startIndex + productPerPage
+
+  for (let i = startIndex; i < endIndex && i < inventory.length; i++) {
+
+    let statusQuantity = inventory[i].quantity
+    let status = ""
+    let statusClass = "";
+    if (statusQuantity === 0) {
+      let outStock = "Out of stock"
+      status = outStock
+      statusClass = "status-out-of-stock" /* Css style for the status */
+      outStockCount++
+    } else if (statusQuantity > 3) {
+      let inStock = "In stock"
+      status = inStock
+      statusClass = "status-in-stock"
+      inStockCount++
+    } else {
+      let lowStock = "Low stock"
+      status = lowStock
+      statusClass = "status-low-stock"
+      lowStockCount++
+    }
+    inStock.textContent = inStockCount
+    outStock.textContent = outStockCount
+    lowStock.textContent = lowStockCount
+
+    inStockBar.style.width = (inStockCount / inventory.length) * 100 + "%"
+    outStockBar.style.width = (outStockCount / inventory.length) * 100 + "%"
+    lowStockBar.style.width = (lowStockCount / inventory.length) * 100 + "%"
+
+    productCount.textContent = inventory.length
+    console.log(productCount)
+
+
+    console.log(status)
+
+
+    rows = rows + `
     <tr>
+    <td>${i + 1}</td> 
      <td>
         <input
           type="checkbox"
@@ -580,6 +623,7 @@ for (let i = 0; i < inventory.length; i++) {
           aria-label="Select ${inventory[i].name}"
         >
       </td>
+      
       <td>${inventory[i].name}</td>
       <td>${inventory[i].sku}</td>
       <td>${inventory[i].category}</td>
@@ -588,17 +632,49 @@ for (let i = 0; i < inventory.length; i++) {
       <td>₦${inventory[i].price}</td>
       <td>${inventory[i].quantity}</td>
       <td><span class="${statusClass}">${status}</span></td>
+    <td>
+  <select aria-label="Actions for ${inventory[i].name}">
+    <option value="">Action</option>
+    <option value="update">Update</option>
+    <option value="delete">Delete</option>
+  </select>
+</td>
     
     
     </tr>
   `;
 
+  }
 
+  inventoryList.innerHTML = rows;
+  const totalPages = Math.ceil(inventory.length / productPerPage)
+  pageIndicator.textContent = currentPage
+  pageCountIndicator.textContent = totalPages
+}
+nextPage.onclick = function () {
+  if (currentPage * productPerPage < inventory.length) {
+    currentPage++
+    displayInventory()
+  }
+}
+
+previousPage.onclick = function () {
+  if (currentPage > 1) {
+    currentPage--
+    displayInventory()
+  }
+}
+displayInventory()
+
+
+function pageMove() {
 
 }
 
 
-inventoryList.innerHTML = rows;
-
-
-
+function openProductDialog() {
+  createProduct.showModal()
+}
+function closeProductDialog() {
+  createProduct.close()
+}

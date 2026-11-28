@@ -67,13 +67,14 @@
         </div>
 
         <section class="bottom-card">
-          <img src="" alt="" />
+          <img src="./download.jpg" alt="" />
           <div class="author-information">
             <h2 class="author-name">James Doe</h2>
-            <p>CEO-ShoeInventory</p>
+            <p>CEO-Sole Districty</p>
           </div>
         </section>
       </aside>
+
       <section class="right-container">
         <header class="brand-information">
           <div class="left-side">
@@ -94,6 +95,37 @@
           </button>
         </header>
         <main>
+          <dialog id="create-product" class="create-box">
+            <form action="" method="get">
+              <div class="form-field">   
+              <label for="product-name">Product Name</label>
+              <input type="text" name="name" id="product-name" required/></div>
+              <div class="form-field">     
+              <label for="product-number">Product Sku</label>
+              <input type="text" name="sku" id="product-number" required/></div>
+              <div class="form-field">
+              <label for="category">Category</label>
+              <input type="text" id="category" name="category" required/></div>
+              <div class="form-field">
+              <label for="size">Size</label>
+              <input type="number" name="size" id="size" required/></div>
+              <div class="form-field"><label for="color">Colour</label>
+              <input type="text" name="colour" id="color" required/></div>
+              <div class="form-field">   <label for="price">Price</label>
+              <input type="number" name="price" id="price" required/></div>
+              <div class="form-field"> <label for="quantity">Quantity</label>
+              <input type="number" name="quantity" id="quantity" required/></div>
+              
+           
+             <div class="form-buttons">
+               <button type="button" onclick="saveProduct()" class="create-btn save-btn">Save Product</button>
+              <button type="button" onclick="closeProductDialog()" class="create-btn close-btn">
+                Cancel
+              </button>
+             </div>
+             
+            </form>
+          </dialog>
           <section class="inventory-page" aria-labelledby="inventory-title">
             <header class="inventory-header">
               <h1 id="inventory-title">Inventory</h1>
@@ -109,7 +141,11 @@
                   <span>Export</span>
                 </button>
 
-                <button class="action-btn add-btn">
+                <button
+                  class="action-btn add-btn"
+                  id="add-product"
+                  onclick="openProductDialog()"
+                >
                   <i class="fa-solid fa-plus" aria-hidden="true"></i>
                   <span>Add Product</span>
                 </button>
@@ -124,44 +160,42 @@
 
               <div class="stock-breakdown">
                 <div class="product-count">
-                  <h2>60</h2>
+                  <h2 id="product-count">60</h2>
                   <span>Products</span>
                 </div>
 
-             
-                  <div class="stock-item">
-                    <div class="stock-label">
-                      <span>In Stock</span>
-                      <span>28 / 60</span>
-                    </div>
-
-                    <div class="progress-track">
-                      <span class="in-stock"></span>
-                    </div>
+                <div class="stock-item">
+                  <div class="stock-label">
+                    <span>In Stock</span>
+                    <span id="in-stock-count">28</span>
                   </div>
 
-                  <div class="stock-item">
-                    <div class="stock-label">
-                      <span>Low Stock</span>
-                      <span>20 / 60</span>
-                    </div>
+                  <div class="progress-track">
+                    <span class="in-stock"></span>
+                  </div>
+                </div>
 
-                    <div class="progress-track">
-                      <span class="low-stock"></span>
-                    </div>
+                <div class="stock-item">
+                  <div class="stock-label">
+                    <span>Low Stock</span>
+                    <span id="low-stock-count">20 </span>
                   </div>
 
-                  <div class="stock-item">
-                    <div class="stock-label">
-                      <span>Out of Stock</span>
-                      <span>12 / 60</span>
-                    </div>
-
-                    <div class="progress-track">
-                      <span class="out-of-stock"></span>
-                    </div>
+                  <div class="progress-track">
+                    <span class="low-stock"></span>
                   </div>
-          
+                </div>
+
+                <div class="stock-item">
+                  <div class="stock-label">
+                    <span>Out of Stock</span>
+                    <span id="out-stock-count">12</span>
+                  </div>
+
+                  <div class="progress-track">
+                    <span class="out-of-stock"></span>
+                  </div>
+                </div>
               </div>
             </section>
             <section class="inventory-card" aria-labelledby="products-title">
@@ -179,6 +213,7 @@
               <table class="inventory-table">
                 <thead>
                   <tr>
+                    <th>No.</th>
                     <th>
                       <input
                         type="checkbox"
@@ -194,13 +229,24 @@
                     <th>Price</th>
                     <th>Quantity</th>
                     <th>Status</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
 
-                <tbody id="inventory-list">
-                </tbody>
+                <tbody id="inventory-list"></tbody>
               </table>
             </section>
+          </section>
+
+          <section class="pages-container">
+            <button id="previous-page" type="button" class="page-btn">
+              Previous
+            </button>
+            <p class="page-indicator">
+              Page <span id="page-indicator">1</span> of
+              <span id="page-count">1</span>
+            </p>
+            <button id="next-page" type="button" class="page-btn">Next</button>
           </section>
         </main>
       </section>
