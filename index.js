@@ -563,20 +563,30 @@ const previousPage = document.getElementById("previous-page")
 const pageCountIndicator = document.getElementById("page-count")
 const pageIndicator = document.getElementById("page-indicator")
 const createProduct = document.getElementById("create-product")
-
+const totalAsset = document.getElementById("asset-total")
 
 let productPerPage = 20
 let currentPage = 1
 function displayInventory() {
+  /* CODE TO CALCULATE THE TOTAL ASSET */
+  let totalAssetValue = 0;
+   for (let i = 0; i < inventory.length; i++) {
+    let productValue = inventory[i].price * inventory[i].quantity
+    totalAssetValue =  totalAssetValue + productValue
+  }
+  totalAsset.textContent = "₦" + totalAssetValue.toLocaleString()/* END CODE TO CALCULATE THE TOTAL ASSET*/
+
+
+
 
   let inStockCount = 0;
   let lowStockCount = 0;
   let outStockCount = 0;
   let rows = "";
-
+/* CODE TO CALCULATE THE PAGINATION 0F EACH PAGE FROM START TO END, TO SHOW THE STATUS OF EACH PRODUCT, CALCULATE THE STATUS PREVIEW BAR, TO THE DATA OF PRODUCT TO THE TABLE*/
   let startIndex = (currentPage - 1) * productPerPage
   let endIndex = startIndex + productPerPage
-
+ 
   for (let i = startIndex; i < endIndex && i < inventory.length; i++) {
 
     let statusQuantity = inventory[i].quantity
@@ -640,14 +650,16 @@ function displayInventory() {
     
     </tr>
   `;
-
+/* END CODE TO CALCULATE THE PAGINATION 0F EACH PAGE FROM START TO END, TO SHOW THE STATUS OF EACH PRODUCT, CALCULATE THE STATUS PREVIEW BAR, TO THE DATA OF PRODUCT TO THE TABLE*/
   }
 
   inventoryList.innerHTML = rows;
   const totalPages = Math.ceil(inventory.length / productPerPage)
   pageIndicator.textContent = currentPage
   pageCountIndicator.textContent = totalPages
+  /* END OF DISPLAY INVENTORY FUNCTION */
 }
+
 nextPage.onclick = function () {
   if (currentPage * productPerPage < inventory.length) {
     currentPage++
@@ -665,19 +677,17 @@ previousPage.onclick = function () {
 }
 displayInventory()
 
-
-function pageMove() {
-
-}
-
-
+/*Code to open & close the add product modal */
 function openProductDialog() {
   createProduct.showModal()
 }
 function closeProductDialog() {
   createProduct.close()
 }
+
+/* CODE TO SAVE & ADD PRODUCT TO THE ARRAY LIST */
 function saveProduct() {
+  /*Code to connect the input id in html to js*/
   const nameInput = document.getElementById("product-name")
   const skuInput = document.getElementById("product-sku")
   const categoryInput = document.getElementById("product-category")
@@ -685,16 +695,8 @@ function saveProduct() {
   const colorInput = document.getElementById("product-color")
   const priceInput = document.getElementById("product-price")
   const quantityInput = document.getElementById("product-quantity")
-  // console.log(nameInput.value)
-  // console.log(skuInput.value)
-  // console.log(categoryInput.value)
-  // console.log(sizeInput.value)
-  // console.log(colorInput.value)
-  // console.log(priceInput.value)
 
-  // console.log(typeof (priceInput))
-
-
+  /*Code to create a new object of products that wil be added to the array list by the user */
   const newProduct = {
     name: nameInput.value,
     sku: skuInput.value,
@@ -704,8 +706,21 @@ function saveProduct() {
     price: Number(priceInput.value),
     quantity: Number(quantityInput.value)
   }
-inventory.push(newProduct)
-displayInventory()
-closeProductDialog() 
+  inventory.push(newProduct)
+  displayInventory()
+  closeProductDialog()
 
+  /*Code to make the user fill every field */
+  if (
+    nameInput.value === "" ||
+    skuInput.value === "" ||
+    categoryInput.value === "" ||
+    sizeInput.value === "" ||
+    colorInput.value === "" ||
+    priceInput.value === "" ||
+    quantityInput.value === ""
+  ) {
+    alert("Please fill in every field.")
+    return
+  }
 }
