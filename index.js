@@ -607,10 +607,7 @@ function displayInventory() {
     lowStockBar.style.width = (lowStockCount / inventory.length) * 100 + "%"
 
     productCount.textContent = inventory.length
-    console.log(productCount)
 
-
-    console.log(status)
 
 
     rows = rows + `
@@ -662,6 +659,8 @@ previousPage.onclick = function () {
   if (currentPage > 1) {
     currentPage--
     displayInventory()
+  } else {
+    previousPage.disabled = currentPage = 0
   }
 }
 displayInventory()
@@ -677,4 +676,36 @@ function openProductDialog() {
 }
 function closeProductDialog() {
   createProduct.close()
+}
+function saveProduct() {
+  const nameInput = document.getElementById("product-name")
+  const skuInput = document.getElementById("product-sku")
+  const categoryInput = document.getElementById("product-category")
+  const sizeInput = document.getElementById("product-size")
+  const colorInput = document.getElementById("product-color")
+  const priceInput = document.getElementById("product-price")
+  const quantityInput = document.getElementById("product-quantity")
+  // console.log(nameInput.value)
+  // console.log(skuInput.value)
+  // console.log(categoryInput.value)
+  // console.log(sizeInput.value)
+  // console.log(colorInput.value)
+  // console.log(priceInput.value)
+
+  // console.log(typeof (priceInput))
+
+
+  const newProduct = {
+    name: nameInput.value,
+    sku: skuInput.value,
+    category: categoryInput.value,
+    size: Number(sizeInput.value),
+    colour: colorInput.value,
+    price: Number(priceInput.value),
+    quantity: Number(quantityInput.value)
+  }
+inventory.push(newProduct)
+displayInventory()
+closeProductDialog() 
+
 }
