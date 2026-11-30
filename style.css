@@ -42,6 +42,80 @@ body {
 
 .left-container {
   display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 250px;
+  min-height: 100vh;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  border-right: 3px solid var(--color-border);
+  background: var(--color-background);
+}
+.hamburger {
+  position: relative;
+  z-index: 11;
+}
+.sidebar-menu {
+  list-style: none;
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  color: var(--color-text);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.nav-link i {
+  width: 20px;
+  text-align: center;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  width: 100%;
+  margin-bottom: 2em;
+  padding: 12px 14px;
+}
+
+.brand i {
+  font-size: 2em;
+}
+
+.brand-text {
+  text-align: center;
+}
+
+.brand h1 {
+  font-size: 0.98em;
+}
+.top-card {
+  width: 100%;
+}
+.active-page {
+  border-radius: 6px;
+  background: var(--color-muted);
+  color: var(--color-text);
+  font-weight: 700;
+}
+.submenu {
+  list-style: none;
+  margin: 8px 0 8px 46px;
+}
+
+.submenu a {
+  display: block;
+  padding: 9px;
+  color: var(--color-text);
+  text-decoration: none;
 }
 
 .right-container {
@@ -127,6 +201,7 @@ img {
 .inventory-actions {
   display: flex;
   flex-wrap: wrap;
+
   gap: 0.75em;
 }
 
@@ -160,9 +235,7 @@ img {
   background: var(--color-link-hover);
   color: var(--color-muted);
 }
-/* main {
-  position: relative;
-} */
+
 .create-box {
   padding: 2rem;
   margin: auto;
@@ -196,9 +269,8 @@ img {
   display: flex;
   justify-content: center;
   gap: 0.75rem;
-
 }
-.create-btn{
+.create-btn {
   min-height: 42px;
   padding: 0.75em 0.9em;
   border: 1px solid var(--color-border);
@@ -207,13 +279,12 @@ img {
   color: var(--color-text);
   font: inherit;
   cursor: pointer;
- 
 }
-.close-btn{
+.close-btn {
   background-color: #dc2626;
   color: var(--color-muted);
 }
-.save-btn{
+.save-btn {
   background-color: #16a34a;
   color: var(--color-muted);
 }
@@ -426,37 +497,14 @@ img {
   }
 
   .left-container {
+    position: static;
+    width: auto;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     align-items: center;
     border-right: 3px solid var(--color-border);
-  }
-
-  .top-card {
-    width: 100%;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 1em;
-    width: 100%;
-    margin-bottom: 2em;
-    padding: 12px 14px;
-  }
-
-  .brand i {
-    font-size: 2em;
-  }
-
-  .brand-text {
-    text-align: center;
-  }
-
-  .brand h1 {
-    font-size: 0.98em;
   }
 
   .right-container {
@@ -472,34 +520,9 @@ img {
     align-items: center;
     justify-content: space-between;
   }
-
-  .sidebar-menu {
-    list-style: none;
+  .inventory-actions {
+    justify-content: center;
   }
-
-  .nav-link {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    border-radius: 8px;
-    color: var(--color-text);
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  .nav-link i {
-    width: 20px;
-    text-align: center;
-  }
-
-  .active-page {
-    border-radius: 6px;
-    background: var(--color-muted);
-    color: var(--color-text);
-    font-weight: 700;
-  }
-
   .nav-label {
     display: flex;
     align-items: center;
@@ -513,18 +536,6 @@ img {
 
   .nav-dropdown summary::-webkit-details-marker {
     display: none;
-  }
-
-  .submenu {
-    list-style: none;
-    margin: 8px 0 8px 46px;
-  }
-
-  .submenu a {
-    display: block;
-    padding: 9px;
-    color: var(--color-text);
-    text-decoration: none;
   }
 
   .dropdown-arrow {
