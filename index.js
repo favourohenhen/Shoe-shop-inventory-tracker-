@@ -569,12 +569,38 @@ function displayInventory() {
 
 
 
-
+/*Code for the summary calculation of products available */
   let inStockCount = 0;
   let lowStockCount = 0;
   let outStockCount = 0;
-  let rows = "";
+
+  for (let i = 0; i < inventory.length; i++) {
+    let quantity = inventory[i].quantity;
+
+    if (quantity === 0) {
+      outStockCount++;
+    } else if (quantity > 3) {
+      inStockCount++;
+    } else {
+      lowStockCount++;
+    }
+  }
+  inStock.textContent = inStockCount
+  outStock.textContent = outStockCount
+  lowStock.textContent = lowStockCount
+
+  inStockBar.style.width = (inStockCount / inventory.length) * 100 + "%"
+  outStockBar.style.width = (outStockCount / inventory.length) * 100 + "%"
+  lowStockBar.style.width = (lowStockCount / inventory.length) * 100 + "%"
+
+  productCount.textContent = inventory.length
+
+
+
+
   /* CODE TO CALCULATE THE PAGINATION 0F EACH PAGE FROM START TO END, TO SHOW THE STATUS OF EACH PRODUCT, CALCULATE THE STATUS PREVIEW BAR, TO THE DATA OF PRODUCT TO THE TABLE*/
+  let rows = "";
+  
   let startIndex = (currentPage - 1) * productPerPage
   let endIndex = startIndex + productPerPage
 
@@ -587,30 +613,20 @@ function displayInventory() {
       let outStock = "Out of stock"
       status = outStock
       statusClass = "status-out-of-stock" /* Css style for the status */
-      outStockCount++
+
     } else if (statusQuantity > 3) {
       let inStock = "In stock"
       status = inStock
       statusClass = "status-in-stock"
-      inStockCount++
+
     } else {
       let lowStock = "Low stock"
       status = lowStock
       statusClass = "status-low-stock"
-      lowStockCount++
+
     }
-    inStock.textContent = inStockCount
-    outStock.textContent = outStockCount
-    lowStock.textContent = lowStockCount
 
-    inStockBar.style.width = (inStockCount / inventory.length) * 100 + "%"
-    outStockBar.style.width = (outStockCount / inventory.length) * 100 + "%"
-    lowStockBar.style.width = (lowStockCount / inventory.length) * 100 + "%"
-
-    productCount.textContent = inventory.length
-
-
-
+    /* CODE TO SHOW 1THE DATA OF PRODUCT IN THE ARRAY ON THE HTML TABLE*/
     rows = rows + `
     <tr>
     <td>${i + 1}</td> 
@@ -666,7 +682,7 @@ previousPage.onclick = function () {
     previousPage.disabled = currentPage = 0
   }
 }
-displayInventory()
+displayInventory()  /*calling the function displayinventory() */
 
 /*Code to open & close the add product modal */
 function openProductDialog() {
@@ -717,7 +733,7 @@ function saveProduct() {
 
 }
 
-
+/*Code to open & close the mobile menu */
 const mobileMenu = document.getElementById("mobile-menu")
 const menuButton = document.querySelector(".hamburger")
 function toggleMenu() {
@@ -730,4 +746,5 @@ function toggleMenu() {
   }
 }
 
+/*Code for the search bar *incoming */
 const inventorySearch = document.getElementById("inventory-search")
