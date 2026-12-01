@@ -629,7 +629,7 @@ function displayInventory() {
     /* CODE TO SHOW 1THE DATA OF PRODUCT IN THE ARRAY ON THE HTML TABLE*/
     rows = rows + `
     <tr>
-    <td>${i + 1}</td> 
+    
      <td>
         <input
           type="checkbox"
@@ -637,7 +637,7 @@ function displayInventory() {
           aria-label="Select ${inventory[i].name}"
         >
       </td>
-      
+      <td>${i + 1}</td> 
       <td>${inventory[i].name}</td>
       <td>${inventory[i].sku}</td>
       <td>${inventory[i].category}</td>
